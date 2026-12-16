@@ -183,7 +183,7 @@ const Contact: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full bg-primary text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-primary/25 hover:bg-primary-hover hover:shadow-xl hover:shadow-primary/30 transform hover:-translate-y-0.5 transition-all duration-300 text-base"
+            className="w-full bg-cyan-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-cyan-700/25 hover:bg-cyan-800 hover:shadow-xl hover:shadow-cyan-700/30 transform hover:-translate-y-0.5 transition-all duration-300 text-base"
           >
             Enviar Mensaje
           </button>

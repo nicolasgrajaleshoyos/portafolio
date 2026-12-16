@@ -115,9 +115,12 @@ const About: React.FC = () => {
               <div className="absolute top-0 left-0 w-full h-full bg-primary/20 rounded-2xl transform -rotate-6 transition-transform duration-500 group-hover:rotate-0"></div>
               <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-100 dark:border-slate-700">
                 <img
-                  src="/icons/2.jpg"
+                  src="/icons/2.webp"
                   alt="Nicolas Grajales"
+                  width={320}
+                  height={320}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -201,7 +204,7 @@ const About: React.FC = () => {
                 delay={index * 50}
                 className="group flex flex-col items-center justify-center gap-3 p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700/60 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-primary/40 hover:bg-white dark:hover:bg-slate-700 hover:-translate-y-1.5 cursor-pointer"
               >
-                <skill.icon className={`h-9 w-9 sm:h-10 sm:w-10 ${skill.className} transition-transform duration-300 group-hover:scale-110`} />
+                <skill.icon aria-hidden="true" className={`h-9 w-9 sm:h-10 sm:w-10 ${skill.className} transition-transform duration-300 group-hover:scale-110`} />
                 <span className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 text-center">{skill.name}</span>
               </Reveal>
             ))}

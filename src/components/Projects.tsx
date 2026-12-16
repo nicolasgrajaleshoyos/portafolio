@@ -28,7 +28,7 @@ const projects: Project[] = [
     id: 3,
     title: 'Sitio Web de Portafolio',
     description: 'Portafolio web personal, moderno y responsive diseñado con modo oscuro, animaciones fluidas y mejores prácticas de SEO.',
-    imageUrl: '/icons/portafolio.png',
+    imageUrl: '/icons/portafolio.webp',
     tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite'],
     category: 'fullstack',
     badge: '🚀 En Producción',
@@ -38,7 +38,7 @@ const projects: Project[] = [
     id: 4,
     title: 'Sistema para Empresa de Arepas',
     description: 'Sistema de software desarrollado a medida para una empresa familiar productora de arepas en Popayán, optimizando la gestión de inventario, ventas y clientes.',
-    imageUrl: '/icons/arepas.png',
+    imageUrl: '/icons/arepas.webp',
     tags: ['Laravel', 'Laravel Native', 'PHP', 'MySQL'],
     category: 'fullstack',
     badge: '🏢 Impacto Real en Negocio',
@@ -77,6 +77,10 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
         <img
           src={project.imageUrl}
           alt={project.title}
+          width={800}
+          height={450}
+          loading="lazy"
+          decoding="async"
           onLoad={() => setLoaded(true)}
           className={`w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105 ${
             loaded ? 'opacity-100' : 'opacity-0'
@@ -89,7 +93,7 @@ const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
           <h3 className="text-xl font-bold text-white mb-2 font-heading leading-snug">{project.title}</h3>
           <div className="flex flex-wrap gap-1.5">
             {project.tags.map(tag => (
-              <span key={tag} className="bg-primary/85 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md backdrop-blur-sm shadow-sm">
+              <span key={tag} className="bg-cyan-800/90 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md backdrop-blur-sm shadow-sm">
                 {tag}
               </span>
             ))}
@@ -177,7 +181,7 @@ const Projects: React.FC = () => {
                   onClick={() => setActiveCategory(cat.value)}
                   className={`px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 ${
                     isActive
-                      ? 'bg-primary text-white shadow-md shadow-primary/25 scale-105'
+                      ? 'bg-cyan-700 text-white shadow-md shadow-cyan-700/25 scale-105'
                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
