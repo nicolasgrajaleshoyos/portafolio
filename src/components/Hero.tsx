@@ -142,15 +142,15 @@ const Hero: React.FC = () => {
           <div className="md:w-1/2 flex justify-center">
              <div className="relative group">
                 <div className="absolute -inset-1.5 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-white dark:border-slate-700 bg-slate-900">
+                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-white dark:border-slate-700 bg-white">
                   <img
-                    src="https://avatars.githubusercontent.com/u/130097149?v=4&s=400"
+                    src="/icons/foto_carnet_3x4.webp"
                     alt="Nicolas Grajales"
-                    width={384}
-                    height={384}
+                    width={354}
+                    height={472}
                     fetchPriority="high"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               </div>
