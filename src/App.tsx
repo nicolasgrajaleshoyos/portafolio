@@ -10,7 +10,15 @@ const Footer = lazy(() => import('@/components/Footer'));
 
 
 
+const LegalNotice = lazy(() => import('@/components/LegalNotice'));
+
 type Theme = 'light' | 'dark';
+
+const PATH_SECTION_MAP: Record<string, string> = {
+  '/about': 'about',
+  '/projects': 'projects',
+  '/contact': 'contact',
+};
 
 
 
@@ -71,33 +79,43 @@ const useTheme = (): [Theme, () => void] => {
 
 
 const App: React.FC = () => {
-
   const [theme, toggleTheme] = useTheme();
+  const pathname = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
+  const legalPage = pathname === '/terms' ? 'terms' : pathname === '/privacy' ? 'privacy' : null;
 
-
+  useEffect(() => {
+    const sectionId = PATH_SECTION_MAP[pathname];
+    if (!sectionId) return;
+    const timer = setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   return (
-
     <div className="flex flex-col min-h-screen">
-
       <Header theme={theme} toggleTheme={toggleTheme} />
-
       <main className="flex-grow">
-        <Hero />
-        <Suspense fallback={null}>
-          <About />
-          <Projects />
-          <Contact />
-        </Suspense>
+        {legalPage ? (
+          <Suspense fallback={null}>
+            <LegalNotice page={legalPage} />
+          </Suspense>
+        ) : (
+          <>
+            <Hero />
+            <Suspense fallback={null}>
+              <About />
+              <Projects />
+              <Contact />
+            </Suspense>
+          </>
+        )}
       </main>
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
-
     </div>
-
   );
-
 };
 
 

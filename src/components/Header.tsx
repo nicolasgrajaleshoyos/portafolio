@@ -122,6 +122,8 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
         top: offsetPosition,
         behavior: 'smooth',
       });
+    } else {
+      window.location.href = `/${targetId}`;
     }
 
     closeMenu();

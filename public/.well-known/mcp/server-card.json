@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.nicolasgrajaleshoyos/portfolio",
+  "title": "Nicolas Grajales Hoyos Portfolio",
+  "description": "Official portfolio and professional profile of Nicolas Grajales Hoyos, Full Stack Developer (React, TypeScript, Node.js, Spring Boot, Laravel).",
+  "version": "1.0.0",
+  "websiteUrl": "https://nicolasgrajaleshoyos.com/",
+  "endpoint": "https://nicolasgrajaleshoyos.com/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nicolasgrajaleshoyos.com/mcp"
+    }
+  ],
+  "capabilities": {
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "supportedProtocolVersions": [
+    "2025-11-25"
+  ]
+}

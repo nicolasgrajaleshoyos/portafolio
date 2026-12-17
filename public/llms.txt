@@ -1,0 +1,19 @@
+# Nicolas Grajales Hoyos — Desarrollador Full Stack
+
+> Portafolio profesional de Nicolas Grajales Hoyos, desarrollador Full Stack en Popayán, Colombia, especializado en React, TypeScript, Node.js, Spring Boot y Laravel.
+
+## Páginas clave
+
+- [Inicio](https://nicolasgrajaleshoyos.com/): Presentación, disponibilidad laboral, descarga de CV y resumen profesional.
+- [Sobre Mí](https://nicolasgrajaleshoyos.com/about): Biografía, experiencia (+3 años), formación académica, stack tecnológico y trayectoria.
+- [Proyectos](https://nicolasgrajaleshoyos.com/projects): Portafolio de aplicaciones Full Stack, Backend y Frontend con enlaces a GitHub.
+- [Contacto](https://nicolasgrajaleshoyos.com/contact): Correo directo (`nicolasgrajaleshoyos@gmail.com`), GitHub y LinkedIn.
+- [Términos y Condiciones](https://nicolasgrajaleshoyos.com/terms): Aviso legal y condiciones de uso del portafolio.
+- [Política de Privacidad](https://nicolasgrajaleshoyos.com/privacy): Tratamiento de datos de contacto y privacidad.
+
+## Recursos para agentes
+
+- [Versión Markdown](https://nicolasgrajaleshoyos.com/index.md): Representación en Markdown del sitio principal.
+- [MCP Server Card](https://nicolasgrajaleshoyos.com/.well-known/mcp/server-card.json): Metadatos de descubrimiento MCP (SEP-1649).
+- [Sitemap XML](https://nicolasgrajaleshoyos.com/sitemap.xml): Mapa del sitio con todas las URLs públicas.
+- [Curriculum Vitae (PDF)](https://nicolasgrajaleshoyos.com/cv.pdf): Hoja de vida descargable.

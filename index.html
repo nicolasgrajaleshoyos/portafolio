@@ -9,10 +9,14 @@
     <meta name="author" content="Nicolas Grajales Hoyos" />
     <meta name="theme-color" content="#0e7490" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://nicolasgrajaleshoyos.com/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nicolasgrajaleshoyos.com/" />
     <meta property="og:title" content="Nicolas Grajales Hoyos | Desarrollador Full Stack" />
     <meta property="og:description" content="Explora mis proyectos, arquitectura de software, habilidades y trayectoria en desarrollo web moderno." />
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/130097149?v=4&s=400" />
@@ -38,9 +42,117 @@
         rel="stylesheet"
       />
     </noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://nicolasgrajaleshoyos.com/#organization",
+            "name": "Nicolas Grajales Hoyos — Desarrollo Web Full Stack",
+            "url": "https://nicolasgrajaleshoyos.com/",
+            "logo": "https://avatars.githubusercontent.com/u/130097149?v=4&s=400",
+            "description": "Servicios profesionales de desarrollo web Full Stack, arquitectura de software, APIs REST y aplicaciones modernas con React, TypeScript, Node.js, Spring Boot y Laravel.",
+            "email": "mailto:nicolasgrajaleshoyos@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Popayán",
+              "addressRegion": "Cauca",
+              "addressCountry": "CO"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "nicolasgrajaleshoyos@gmail.com",
+              "availableLanguage": ["Spanish", "English"],
+              "url": "https://nicolasgrajaleshoyos.com/contact"
+            },
+            "sameAs": [
+              "https://github.com/nicolasgrajaleshoyos",
+              "https://www.linkedin.com/in/nicolas-grajales-hoyos-12182a353/"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://nicolasgrajaleshoyos.com/#person",
+            "name": "Nicolas Grajales Hoyos",
+            "jobTitle": "Desarrollador Full Stack",
+            "url": "https://nicolasgrajaleshoyos.com/",
+            "image": "https://avatars.githubusercontent.com/u/130097149?v=4&s=400",
+            "email": "mailto:nicolasgrajaleshoyos@gmail.com",
+            "worksFor": { "@id": "https://nicolasgrajaleshoyos.com/#organization" },
+            "sameAs": [
+              "https://github.com/nicolasgrajaleshoyos",
+              "https://www.linkedin.com/in/nicolas-grajales-hoyos-12182a353/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://nicolasgrajaleshoyos.com/#website",
+            "url": "https://nicolasgrajaleshoyos.com/",
+            "name": "Nicolas Grajales Hoyos | Desarrollador Full Stack",
+            "inLanguage": "es",
+            "publisher": { "@id": "https://nicolasgrajaleshoyos.com/#organization" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://nicolasgrajaleshoyos.com/#webpage",
+            "url": "https://nicolasgrajaleshoyos.com/",
+            "name": "Nicolas Grajales Hoyos | Desarrollador Full Stack",
+            "description": "Portafolio profesional de Nicolas Grajales Hoyos. Desarrollador Full Stack especializado en React, TypeScript, Node.js, Spring Boot y Laravel.",
+            "isPartOf": { "@id": "https://nicolasgrajaleshoyos.com/#website" },
+            "mainEntity": { "@id": "https://nicolasgrajaleshoyos.com/#person" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-light text-dark font-sans transition-colors duration-300 dark:bg-dark dark:text-light">
-    <div id="root" class="relative"></div>
+    <div id="root" class="relative">
+      <header>
+        <nav aria-label="Navegación principal">
+          <a href="/">Inicio</a>
+          <a href="/about">Sobre mí</a>
+          <a href="/projects">Proyectos</a>
+          <a href="/contact">Contacto</a>
+          <a href="/cv.pdf">Descargar CV</a>
+        </nav>
+      </header>
+      <main>
+        <section id="home">
+          <h1>Nicolas Grajales Hoyos — Desarrollador Full Stack</h1>
+          <p>Desarrollador Full Stack en Popayán, Colombia, especializado en React, TypeScript, Node.js, Spring Boot y Laravel. Disponible para nuevos proyectos y oportunidades laborales.</p>
+          <p><a href="/projects">Ver Proyectos</a> | <a href="/cv.pdf">Descargar CV</a> | <a href="/contact">Contáctame</a></p>
+        </section>
+        <section id="about">
+          <h2>Sobre Mí</h2>
+          <p>Más de 3 años construyendo aplicaciones web intuitivas, escalables y con arquitectura limpia. Stack: React, TypeScript, JavaScript, Next.js, Node.js, Tailwind CSS, Spring Boot, Laravel, PostgreSQL, MySQL, MongoDB, Python, Docker y Git.</p>
+        </section>
+        <section id="projects">
+          <h2>Proyectos Destacados</h2>
+          <ul>
+            <li><a href="https://github.com/nicolasgrajaleshoyos/DSS-Comparador-de-Pa-ses-Backend">DSS Comparador de Países Backend</a> (Spring Boot, Java, PostgreSQL, REST API)</li>
+            <li><a href="https://github.com/nicolasgrajaleshoyos/DSS-Comparador-de-Pa-ses-Frontend">DSS Comparador de Países Frontend</a> (TypeScript, Tailwind CSS, Chart.js)</li>
+            <li><a href="https://github.com/nicolasgrajaleshoyos/portafolio">Sitio Web de Portafolio</a> (React 19, TypeScript, Tailwind CSS, Vite)</li>
+            <li><a href="https://github.com/nicolasgrajaleshoyos/arpas_el_buen_sabor">Sistema para Empresa de Arepas</a> (Laravel, PHP, MySQL)</li>
+          </ul>
+        </section>
+        <section id="contact">
+          <h2>Contacto</h2>
+          <p>Correo directo: <a href="mailto:nicolasgrajaleshoyos@gmail.com">nicolasgrajaleshoyos@gmail.com</a></p>
+          <p>Perfiles: <a href="https://github.com/nicolasgrajaleshoyos">GitHub</a> | <a href="https://www.linkedin.com/in/nicolas-grajales-hoyos-12182a353/">LinkedIn</a></p>
+        </section>
+      </main>
+      <footer>
+        <nav aria-label="Enlaces legales y de información">
+          <a href="/about">Sobre mí</a> |
+          <a href="/contact">Contacto</a> |
+          <a href="/terms">Términos y Condiciones</a> |
+          <a href="/privacy">Política de Privacidad</a> |
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
+      </footer>
+    </div>
     <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>

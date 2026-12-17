@@ -87,8 +87,15 @@ const Contact: React.FC = () => {
           ¿Tienes una idea, proyecto o vacante en mente? No dudes en escribirme. ¡Siempre estoy abierto a nuevas oportunidades!
         </p>
 
-        {/* 📋 Botón rápido para copiar email */}
+        {/* 📋 Botón rápido para copiar email y enlace directo mailto: */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-cyan-700 text-white font-semibold hover:bg-cyan-800 transition-all duration-200 shadow-sm text-sm"
+          >
+            <EmailIcon className="w-4 h-4" />
+            <span>{CONTACT_EMAIL}</span>
+          </a>
           <button
             onClick={handleCopyEmail}
             type="button"
@@ -102,7 +109,7 @@ const Contact: React.FC = () => {
             ) : (
               <>
                 <CopyIcon className="w-4 h-4 text-primary" />
-                <span>Copiar correo ({CONTACT_EMAIL})</span>
+                <span>Copiar correo</span>
               </>
             )}
           </button>
