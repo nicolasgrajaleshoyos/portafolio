@@ -71,8 +71,8 @@ const Hero: React.FC = () => {
               Disponible para nuevos proyectos & empleo
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold font-heading text-dark dark:text-light leading-tight mb-4">
-              Hola, soy <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600 dark:from-primary dark:to-cyan-300">Nicolas Grajales</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-dark dark:text-light leading-tight mb-4">
+              Hola, soy <span className="whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600 dark:from-primary dark:to-cyan-300">Nicolas Grajales</span>
             </h1>
             
             <p className="text-lg md:text-2xl text-medium dark:text-slate-300 mb-8 min-h-[3.5rem] flex items-center justify-center md:justify-start">
@@ -96,13 +96,6 @@ const Hero: React.FC = () => {
               >
                 <DownloadIcon className="w-5 h-5 text-primary" />
                 Descargar CV
-              </a>
-
-              <a
-                href="#contact"
-                className="px-6 py-3.5 rounded-xl text-cyan-700 dark:text-cyan-400 font-semibold hover:bg-primary/10 transition-all duration-300 text-base"
-              >
-                Contáctame →
               </a>
             </div>
 
