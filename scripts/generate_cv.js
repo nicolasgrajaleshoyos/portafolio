@@ -79,7 +79,7 @@ async function generateCV() {
     color: colorDark,
   });
 
-  page.drawText('DESARROLLADOR FULL STACK', {
+  page.drawText('INGENIERO EN INFORMATICA  |  DESARROLLADOR FULL STACK', {
     x: marginX,
     y: height - 62,
     size: 11,
@@ -89,7 +89,7 @@ async function generateCV() {
 
   // Contact Info
   page.drawText(
-    'nicolasgrajaleshoyos@gmail.com   |   nicolasgrajaleshoyos.com   |   Popayan, Colombia',
+    'nicolasgrajaleshoyos@gmail.com   |   nicolasgrajaleshoyos.com   |   Pereira, Risaralda, Colombia',
     {
       x: marginX,
       y: height - 82,
@@ -179,6 +179,15 @@ async function generateCV() {
   drawSectionTitle('Proyectos & Experiencia');
 
   const projects = [
+    {
+      title: 'Portal Web Institucional FONCALDAS (Practica Profesional)',
+      role: 'Ingeniero en Informatica (Practicante)  |  Fondo de Empleados FONCALDAS',
+      period: 'Ago. 2026 - Dic. 2026',
+      bullets: [
+        'Administracion, analisis tecnico, optimizacion de rendimiento y mejora continua del sitio web institucional en Manizales.',
+        'Implementacion de mejoras en accesibilidad, navegacion, seguridad y gestion de contenidos para asociados.',
+      ],
+    },
     {
       title: 'Sistema de Soporte a Decisiones (DSS) - Comparador de Paises',
       role: 'Desarrollador Full Stack  |  Spring Boot, PostgreSQL, React, TypeScript',

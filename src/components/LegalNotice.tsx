@@ -23,7 +23,7 @@ const LegalNotice: React.FC<LegalNoticeProps> = ({ page }) => {
         {isTerms ? (
           <div className="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-base">
             <p>
-              Este sitio web (<a href="https://nicolasgrajaleshoyos.com/" className="underline">nicolasgrajaleshoyos.com</a>) es el portafolio profesional personal de Nicolas Grajales Hoyos, Desarrollador Full Stack en Popayán, Colombia.
+              Este sitio web (<a href="https://nicolasgrajaleshoyos.com/" className="underline">nicolasgrajaleshoyos.com</a>) es el portafolio profesional personal de Nicolas Grajales Hoyos, Ingeniero en Informática y Desarrollador Full Stack en Pereira, Risaralda, Colombia.
             </p>
             <h2 className="text-xl font-bold font-heading text-dark dark:text-light pt-2">Propiedad intelectual</h2>
             <p>
