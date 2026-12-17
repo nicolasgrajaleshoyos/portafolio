@@ -2,75 +2,118 @@ import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import fs from 'fs';
 import path from 'path';
 
+/**
+ * Wraps text into lines that fit within `maxWidth` for the given font and size.
+ */
+function wrapText(text, font, fontSize, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let current = '';
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (font.widthOfTextAtSize(candidate, fontSize) <= maxWidth) {
+      current = candidate;
+    } else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
 async function generateCV() {
   const pdfDoc = await PDFDocument.create();
-  const page = pdfDoc.addPage([595.28, 841.89]); // A4 format in points (width, height)
+  const page = pdfDoc.addPage([595.28, 841.89]); // A4
   const { width, height } = page.getSize();
+  const marginX = 44;
+  const contentWidth = width - marginX * 2;
 
   const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
   const fontOblique = await pdfDoc.embedFont(StandardFonts.HelveticaOblique);
 
   // Palette
-  const colorPrimary = rgb(6 / 255, 182 / 255, 212 / 255); // #06b6d4 Cyan
-  const colorDark = rgb(15 / 255, 23 / 255, 42 / 255); // #0f172a
-  const colorText = rgb(51 / 255, 65 / 255, 85 / 255); // #334155
-  const colorMuted = rgb(100 / 255, 116 / 255, 139 / 255); // #64748b
-  const colorBgBar = rgb(241 / 255, 245 / 255, 249 / 255); // #f1f5f9
-  const colorLine = rgb(226 / 255, 232 / 255, 240 / 255); // #e2e8f0
+  const colorPrimary = rgb(8 / 255, 145 / 255, 178 / 255); // #0891b2 Cyan 600
+  const colorDark = rgb(15 / 255, 23 / 255, 42 / 255); // #0f172a Slate 900
+  const colorText = rgb(51 / 255, 65 / 255, 85 / 255); // #334155 Slate 700
+  const colorMuted = rgb(100 / 255, 116 / 255, 139 / 255); // #64748b Slate 500
+  const colorBgBar = rgb(248 / 255, 250 / 255, 252 / 255); // #f8fafc Slate 50
+  const colorCardBg = rgb(241 / 255, 245 / 255, 249 / 255); // #f1f5f9 Slate 100
+  const colorLine = rgb(226 / 255, 232 / 255, 240 / 255); // #e2e8f0 Slate 200
 
-  let y = height - 40;
-
-  // Header background bar
+  // Header background
+  const headerHeight = 112;
   page.drawRectangle({
     x: 0,
-    y: height - 110,
-    width: width,
-    height: 110,
+    y: height - headerHeight,
+    width,
+    height: headerHeight,
     color: colorBgBar,
   });
 
-  // Top decorative colored bar
+  // Top accent bar
   page.drawRectangle({
     x: 0,
     y: height - 6,
-    width: width,
+    width,
     height: 6,
     color: colorPrimary,
   });
 
-  // Name
+  // Bottom header border
+  page.drawLine({
+    start: { x: 0, y: height - headerHeight },
+    end: { x: width, y: height - headerHeight },
+    thickness: 1,
+    color: colorLine,
+  });
+
+  // Name & Title
   page.drawText('NICOLAS GRAJALES HOYOS', {
-    x: 40,
-    y: y - 10,
+    x: marginX,
+    y: height - 42,
     size: 22,
     font: fontBold,
     color: colorDark,
   });
 
-  // Title
   page.drawText('DESARROLLADOR FULL STACK', {
-    x: 40,
-    y: y - 30,
+    x: marginX,
+    y: height - 62,
     size: 11,
     font: fontBold,
     color: colorPrimary,
   });
 
-  // Contact Info row
-  page.drawText('Email: nicolasgrajaleshoyos@gmail.com  |  GitHub: github.com/nicolasgrajaleshoyos  |  Popayan, Colombia', {
-    x: 40,
-    y: y - 48,
-    size: 8.5,
-    font: fontRegular,
-    color: colorText,
-  });
+  // Contact Info
+  page.drawText(
+    'nicolasgrajaleshoyos@gmail.com   |   nicolasgrajaleshoyos.com   |   Popayan, Colombia',
+    {
+      x: marginX,
+      y: height - 82,
+      size: 9,
+      font: fontRegular,
+      color: colorText,
+    }
+  );
+  page.drawText(
+    'GitHub: github.com/nicolasgrajaleshoyos   |   LinkedIn: linkedin.com/in/nicolas-grajales-hoyos-12182a353',
+    {
+      x: marginX,
+      y: height - 96,
+      size: 8.5,
+      font: fontRegular,
+      color: colorMuted,
+    }
+  );
 
-  y = height - 130;
+  let y = height - headerHeight - 26;
 
   function drawSectionTitle(title) {
     page.drawText(title.toUpperCase(), {
-      x: 40,
+      x: marginX,
       y,
       size: 11,
       font: fontBold,
@@ -78,13 +121,21 @@ async function generateCV() {
     });
 
     page.drawLine({
-      start: { x: 40, y: y - 4 },
-      end: { x: width - 40, y: y - 4 },
+      start: { x: marginX, y: y - 5 },
+      end: { x: width - marginX, y: y - 5 },
       thickness: 1.5,
       color: colorPrimary,
     });
 
-    y -= 18;
+    y -= 20;
+  }
+
+  function drawWrappedText(text, x, fontSize, font, color, maxW, lineHeight) {
+    const lines = wrapText(text, font, fontSize, maxW);
+    for (const line of lines) {
+      page.drawText(line, { x, y, size: fontSize, font, color });
+      y -= lineHeight;
+    }
   }
 
   // 1. PERFIL PROFESIONAL
@@ -95,17 +146,8 @@ async function generateCV() {
     'con Java (Spring Boot) y PHP (Laravel). Enfoque en buenas practicas, arquitectura limpia, resolucion de problemas ' +
     'reales de negocio y aprendizaje continuo en tecnologias emergentes y ciberseguridad.';
 
-  page.drawText(profileText, {
-    x: 40,
-    y,
-    size: 9,
-    font: fontRegular,
-    color: colorText,
-    maxWidth: width - 80,
-    lineHeight: 13,
-  });
-
-  y -= 48;
+  drawWrappedText(profileText, marginX, 9.5, fontRegular, colorText, contentWidth, 14);
+  y -= 14;
 
   // 2. HABILIDADES TÉCNICAS
   drawSectionTitle('Habilidades Tecnicas');
@@ -116,27 +158,24 @@ async function generateCV() {
     { cat: 'Herramientas & Otros:', list: 'Git, GitHub, Docker, Figma, VS Code, Notion, Metodologias Agiles' },
   ];
 
-  skills.forEach((s) => {
+  const skillValueX = marginX + 122;
+  const skillMaxW = width - marginX - skillValueX;
+
+  for (const s of skills) {
     page.drawText(s.cat, {
-      x: 40,
+      x: marginX,
       y,
-      size: 9,
+      size: 9.2,
       font: fontBold,
       color: colorDark,
     });
-    page.drawText(s.list, {
-      x: 155,
-      y,
-      size: 9,
-      font: fontRegular,
-      color: colorText,
-    });
-    y -= 14;
-  });
+    drawWrappedText(s.list, skillValueX, 9.2, fontRegular, colorText, skillMaxW, 13.5);
+    y -= 4;
+  }
 
-  y -= 10;
+  y -= 12;
 
-  // 3. PROYECTOS DESTACADOS & EXPERIENCIA
+  // 3. PROYECTOS & EXPERIENCIA
   drawSectionTitle('Proyectos & Experiencia');
 
   const projects = [
@@ -163,65 +202,72 @@ async function generateCV() {
     {
       title: 'Sitio Web de Portafolio Profesional',
       role: 'Desarrollador Frontend  |  React 19, TypeScript, Tailwind CSS, Vite',
-      period: '2024 - 2025',
+      period: '2024 - 2026',
       bullets: [
         'Diseno responsive con modo oscuro dinamico, transiciones fluidas y microinteracciones.',
-        'Implementacion de mejores practicas de rendimiento web, SEO tecnico y arquitectura por componentes.',
+        'Implementacion de mejores practicas de rendimiento web, SEO tecnico, accesibilidad (100/100) y arquitectura por componentes.',
       ],
     },
   ];
 
-  projects.forEach((proj) => {
-    // Title
+  for (const proj of projects) {
+    // Subtle left accent bar for each project
+    const startY = y;
     page.drawText(proj.title, {
-      x: 40,
+      x: marginX + 8,
       y,
-      size: 10,
+      size: 10.2,
       font: fontBold,
       color: colorDark,
     });
-    // Period
+    const periodWidth = fontBold.widthOfTextAtSize(proj.period, 8.8);
     page.drawText(proj.period, {
-      x: width - 110,
+      x: width - marginX - periodWidth,
       y,
-      size: 8.5,
+      size: 8.8,
       font: fontBold,
       color: colorPrimary,
     });
-    y -= 12;
+    y -= 13;
 
-    // Role
     page.drawText(proj.role, {
-      x: 40,
+      x: marginX + 8,
       y,
-      size: 8.5,
+      size: 8.8,
       font: fontOblique,
       color: colorMuted,
     });
-    y -= 12;
+    y -= 14;
 
-    // Bullets
-    proj.bullets.forEach((b) => {
+    for (const b of proj.bullets) {
       page.drawText('•', {
-        x: 48,
+        x: marginX + 10,
         y,
-        size: 9,
+        size: 9.5,
         font: fontBold,
         color: colorPrimary,
       });
-      page.drawText(b, {
-        x: 58,
-        y,
-        size: 8.5,
-        font: fontRegular,
-        color: colorText,
-        maxWidth: width - 100,
-      });
-      y -= 12;
+      drawWrappedText(b, marginX + 20, 8.9, fontRegular, colorText, contentWidth - 20, 12.8);
+      y -= 2;
+    }
+
+    page.drawRectangle({
+      x: marginX,
+      y: y + 6,
+      width: 2.5,
+      height: startY - y + 4,
+      color: colorCardBg,
+    });
+    page.drawRectangle({
+      x: marginX,
+      y: y + 6,
+      width: 2.5,
+      height: startY - y + 4,
+      color: colorPrimary,
     });
 
-    y -= 4;
-  });
+    y -= 10;
+  }
 
   y -= 6;
 
@@ -241,44 +287,45 @@ async function generateCV() {
     },
   ];
 
-  eduList.forEach((e) => {
+  for (const e of eduList) {
     page.drawText(e.title, {
-      x: 40,
+      x: marginX,
       y,
-      size: 9.5,
+      size: 9.8,
       font: fontBold,
       color: colorDark,
     });
+    const periodW = fontBold.widthOfTextAtSize(e.period, 8.8);
     page.drawText(e.period, {
-      x: width - 110,
+      x: width - marginX - periodW,
       y,
-      size: 8.5,
+      size: 8.8,
       font: fontBold,
       color: colorPrimary,
     });
-    y -= 11;
+    y -= 12.5;
     page.drawText(e.institution, {
-      x: 40,
+      x: marginX,
       y,
-      size: 8.5,
+      size: 8.8,
       font: fontRegular,
       color: colorMuted,
     });
-    y -= 14;
-  });
+    y -= 18;
+  }
 
-  // Footer note
+  // Footer
   page.drawLine({
-    start: { x: 40, y: 35 },
-    end: { x: width - 40, y: 35 },
-    thickness: 0.5,
+    start: { x: marginX, y: 38 },
+    end: { x: width - marginX, y: 38 },
+    thickness: 0.75,
     color: colorLine,
   });
 
-  page.drawText('Nicolas Grajales Hoyos - Curriculum Vitae  |  Portafolio: nicolasgrajales.dev', {
-    x: 40,
-    y: 22,
-    size: 7.5,
+  page.drawText('Nicolas Grajales Hoyos — Curriculum Vitae   |   https://nicolasgrajaleshoyos.com', {
+    x: marginX,
+    y: 24,
+    size: 8,
     font: fontRegular,
     color: colorMuted,
   });
