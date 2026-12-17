@@ -275,10 +275,10 @@ async function generateCV() {
       color: colorPrimary,
     });
 
-    y -= 10;
+    y -= 6;
   }
 
-  y -= 6;
+  y -= 2;
 
   // 4. EDUCACIÓN & FORMACIÓN
   drawSectionTitle('Educacion & Formacion');
@@ -327,15 +327,15 @@ async function generateCV() {
       font: fontBold,
       color: colorPrimary,
     });
-    y -= 12.5;
+    y -= 11;
     page.drawText(e.institution, {
       x: marginX,
       y,
-      size: 8.8,
+      size: 8.6,
       font: fontRegular,
       color: colorMuted,
     });
-    y -= 18;
+    y -= 14.5;
   }
 
   // Footer
