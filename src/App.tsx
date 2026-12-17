@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 
@@ -114,6 +115,16 @@ const App: React.FC = () => {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
+      <a
+        href="https://wa.me/573148627416?text=Hola%20Nicolas%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        className="group fixed bottom-24 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-[#25D366]/40 ring-2 ring-white/80 transition-transform duration-300 hover:scale-110 hover:bg-[#20bd5a] dark:ring-dark/80"
+      >
+        <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/50" />
+        <FaWhatsapp className="h-8 w-8" />
+      </a>
     </div>
   );
 };
