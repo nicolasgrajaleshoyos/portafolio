@@ -276,14 +276,29 @@ async function generateCV() {
 
   const eduList = [
     {
-      title: 'Ingenieria / Tecnologia en Sistemas y Software',
-      institution: 'Educacion Superior  |  Popayan, Colombia',
-      period: 'En curso / Graduado',
+      title: 'Ingeniero en Informatica',
+      institution: 'Universidad de Caldas  |  Manizales, Colombia',
+      period: 'Graduado - Dic. 2026',
     },
     {
-      title: 'Desarrollo Web Full Stack & Arquitecturas Modernas',
-      institution: 'Especializacion y Aprendizaje Continuo (React, TypeScript, Spring Boot, Docker)',
-      period: '2022 - Presente',
+      title: 'Bachiller Tecnico Comercial',
+      institution: 'Institucion Educativa "Maria Reina"  |  Guatica, Risaralda',
+      period: 'Graduado - Dic. 2021',
+    },
+    {
+      title: 'Uso de Herramientas de IA en la Gestion Estrategica y Operativa',
+      institution: 'SENA & Universidad ECCI  |  40 horas',
+      period: 'Dic. 2025',
+    },
+    {
+      title: 'Programacion Orientada a Objetos y Principios SOLID',
+      institution: 'Udemy  |  Certificado de finalizacion',
+      period: 'Feb. 2026',
+    },
+    {
+      title: 'Fundamentos de Programacion: Aprende a programar desde cero',
+      institution: 'Udemy  |  Certificado de finalizacion',
+      period: 'Feb. 2025',
     },
   ];
 

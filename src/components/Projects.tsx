@@ -5,6 +5,16 @@ import Reveal from '@/components/Reveal';
 
 const projects: Project[] = [
   {
+    id: 5,
+    title: 'Portal Web Institucional FONCALDAS',
+    description: 'Administración, optimización y mejora continua del sitio web institucional del Fondo de Empleados FONCALDAS (Práctica Profesional, Manizales). Mejoras en rendimiento, accesibilidad, navegación y gestión de contenidos.',
+    imageUrl: '/foncaldas.jpg',
+    tags: ['Web', 'UI/UX', 'Optimización', 'Práctica Profesional'],
+    category: 'fullstack',
+    badge: '💼 Práctica Profesional',
+    codeUrl: 'https://github.com/nicolasgrajaleshoyos/FonCaldas',
+  },
+  {
     id: 1,
     title: 'DSS Comparador de Países Backend',
     description: 'Backend del sistema de soporte a decisiones (DSS) para comparar países, proporcionando una API RESTful para gestionar y servir datos estadísticos e indicadores globales.',

@@ -49,16 +49,34 @@ const stats = [
 
 const education = [
   {
-    title: 'Ingeniería / Tecnología en Sistemas & Software',
-    institution: 'Educación Superior',
-    period: 'En curso / Graduado',
+    title: 'Ingeniería en Informática',
+    institution: 'Universidad de Caldas · Manizales, Colombia',
+    period: 'Graduado · Dic. 2026',
     description: 'Enfoque en arquitectura de software, bases de datos, algoritmos y desarrollo de aplicaciones web full stack.',
   },
   {
-    title: 'Desarrollo Web Full Stack & Arquitectura',
-    institution: 'Especialización & Aprendizaje Autónomo Continuo',
-    period: '2022 - Presente',
-    description: 'Profundización en React, TypeScript, Node.js, Spring Boot, microservicios y despliegues en la nube.',
+    title: 'Bachiller Técnico Comercial',
+    institution: 'Institución Educativa "María Reina" · Guática, Risaralda',
+    period: 'Graduado · Dic. 2021',
+    description: 'Educación media técnica con énfasis comercial.',
+  },
+  {
+    title: 'Uso de Herramientas de IA en la Gestión Estratégica y Operativa',
+    institution: 'SENA & Universidad ECCI · 40 horas',
+    period: 'Dic. 2025',
+    description: 'Formación continua especializada en aplicación de herramientas de Inteligencia Artificial.',
+  },
+  {
+    title: 'Programación Orientada a Objetos y Principios SOLID',
+    institution: 'Udemy · Eduardo Patiño',
+    period: 'Feb. 2026',
+    description: 'Certificado de finalización en diseño orientado a objetos y principios SOLID.',
+  },
+  {
+    title: 'Fundamentos de Programación: Aprende a programar desde cero',
+    institution: 'Udemy · DataBoosters Academy',
+    period: 'Feb. 2025',
+    description: 'Certificado de finalización en lógica y fundamentos de programación.',
   },
 ];
 
@@ -104,7 +122,7 @@ const About: React.FC = () => {
           <span className="text-primary text-sm font-bold uppercase tracking-widest mb-2 block">Conóceme</span>
           <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-dark dark:text-light">Sobre Mí</h2>
           <p className="text-base sm:text-lg text-medium dark:text-slate-400 mt-4 max-w-2xl mx-auto">
-            Desarrollador enfocado en construir experiencias digitales intuitivas, escalables y con alto impacto.
+            Ingeniero en Informática y Desarrollador Full Stack enfocado en construir experiencias digitales intuitivas, escalables y con alto impacto.
           </p>
         </Reveal>
 
@@ -132,7 +150,7 @@ const About: React.FC = () => {
               Impulsando soluciones digitales con pasión y dedicación
             </h3>
             <p className="text-medium dark:text-slate-300 mb-4 leading-relaxed text-base">
-              Soy un desarrollador comprometido con el aprendizaje continuo y la innovación. Me apasiona el desarrollo full stack y la resolución de problemas mediante tecnologías modernas como React, TypeScript, Node.js, Spring Boot y Laravel.
+              Soy Ingeniero en Informática graduado de la Universidad de Caldas, comprometido con el aprendizaje continuo y la innovación. Me apasiona el desarrollo full stack y la resolución de problemas mediante tecnologías modernas como React, TypeScript, Node.js, Spring Boot y Laravel.
             </p>
             <p className="text-medium dark:text-slate-300 leading-relaxed text-base">
               Disfruto el trabajo en equipo, la optimización de procesos de negocio y el diseño de código limpio y mantenible. Fuera del código, me gusta el fútbol, el constante aprendizaje y explorar oportunidades en negocios y ciberseguridad.
@@ -218,6 +236,8 @@ const About: React.FC = () => {
           </Reveal>
           <ol className="relative mx-auto ml-6 max-w-2xl border-l-2 border-primary/30 md:ml-auto md:mr-auto">
             {[
+              { year: '2026', title: 'Ingeniero en Informática', desc: 'Graduado de la Universidad de Caldas (Manizales, Colombia), consolidando formación en arquitectura de software, bases de datos y desarrollo full stack.' },
+              { year: 'Ago - Dic 2026', title: 'Práctica Profesional · Fondo de Empleados FONCALDAS', desc: 'Administración, análisis técnico, optimización de rendimiento, accesibilidad y mejora continua del sitio web institucional en Manizales, Caldas.' },
               { year: '2024', title: 'Desarrollador Full Stack', desc: 'Construcción de aplicaciones web interactivas y escalables con React, TypeScript y Node.js, integrando APIs RESTful y bases de datos.' },
               { year: '2023', title: 'Proyectos Académicos & Sistemas DSS', desc: 'Desarrollo de sistemas de soporte a decisiones y comparadores de métricas internacionales con Spring Boot, Java y PostgreSQL.' },
               { year: '2022', title: 'Emprendimiento & Software de Gestión', desc: 'Diseño e implementación de sistema de gestión a medida para empresa familiar (Laravel), optimizando tiempos de inventario y pedidos.' },

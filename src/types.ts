@@ -1,3 +1,4 @@
+
 /// Fix: Import React to use React.FC type.
 import React from 'react';
 
