@@ -81,6 +81,14 @@ const useTheme = (): [Theme, () => void] => {
 
 const App: React.FC = () => {
   const [theme, toggleTheme] = useTheme();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 300);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const pathname = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
   const legalPage = pathname === '/terms' ? 'terms' : pathname === '/privacy' ? 'privacy' : null;
 
@@ -120,7 +128,7 @@ const App: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="group fixed bottom-24 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-[#25D366]/40 ring-2 ring-white/80 transition-transform duration-300 hover:scale-110 hover:bg-[#20bd5a] dark:ring-dark/80"
+        className={`group fixed ${isScrolled ? 'bottom-24' : 'bottom-6'} right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-[#25D366]/40 ring-2 ring-white/80 transition-all duration-300 hover:scale-110 hover:bg-[#20bd5a] dark:ring-dark/80`}
       >
         <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/50" />
         <FaWhatsapp className="h-8 w-8" />
