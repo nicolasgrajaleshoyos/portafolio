@@ -158,7 +158,7 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
           <div className="flex items-center justify-between h-16">
             <div className="flex-shrink-0">
               <a href="#home" onClick={handleNavClick} className="text-2xl font-extrabold font-heading text-dark dark:text-light inline-block transition-transform duration-300 ease-in-out hover:scale-105 hover:-rotate-3">
-                nicolas Grajales<span className="text-primary">.</span>
+                Nicolas Grajales<span className="text-primary">.</span>
               </a>
             </div>
             <div className="hidden md:flex items-center">
