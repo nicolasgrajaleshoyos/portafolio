@@ -5,10 +5,14 @@
 @layer base {
   ::selection { background: rgba(249, 115, 22, 0.35); }
   html { scrollbar-color: #ef4444 transparent; }
+  /* Monitores 2K/4K: todo lo medido en rem crece en proporción al ancho */
+  @media (min-width: 1920px) { html { font-size: max(100%, 0.8333vw); } }
   body { @apply bg-white text-dark dark:bg-dark dark:text-light; }
 }
 
 @layer components {
+  @media (min-width: 1920px) { .container { max-width: 96rem; } }
+
   /* Texto con degradado animado */
   .text-gradient {
     @apply text-transparent bg-clip-text;

@@ -24,7 +24,7 @@ const Contact: React.FC = () => {
         }
       },
       {
-        threshold: 0.1,
+        threshold: 0,
       }
     );
 
@@ -112,7 +112,7 @@ const Contact: React.FC = () => {
       <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(239,68,68,0.15)_0%,transparent_65%)] dark:bg-[radial-gradient(circle,rgba(239,68,68,0.12)_0%,transparent_65%)] will-change-transform animate-aurora [animation-delay:-9s]" />
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-6xl items-start gap-14 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-14 lg:grid-cols-2">
           {/* Columna izquierda: mensaje + canales */}
           <div className="text-center lg:text-left">
             <span className="section-eyebrow">Hablemos</span>
@@ -125,13 +125,13 @@ const Contact: React.FC = () => {
 
             {/* Tarjeta de correo destacada */}
             <div className="mt-10 rounded-3xl bg-gradient-to-r from-red-600 to-orange-500 p-[2px] text-left shadow-xl shadow-orange-500/20">
-              <div className="flex flex-col gap-4 rounded-[calc(1.5rem-2px)] bg-white p-5 dark:bg-slate-900 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-4 rounded-[calc(1.5rem-2px)] bg-white p-5 dark:bg-slate-900 sm:flex-row sm:items-center lg:flex-col lg:items-stretch xl:flex-row xl:items-center">
                 <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 text-white">
                   <EmailIcon className="h-6 w-6" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Correo</p>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="block truncate font-semibold text-dark hover:text-orange-600 dark:text-light">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="block font-semibold [overflow-wrap:anywhere] text-dark hover:text-orange-600 dark:text-light">
                     {CONTACT_EMAIL}
                   </a>
                 </div>
@@ -151,7 +151,7 @@ const Contact: React.FC = () => {
             </div>
 
             {/* Otros canales */}
-            <ul className="mt-4 grid gap-3 text-left sm:grid-cols-3">
+            <ul className="mt-4 grid gap-3 text-left sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
               {channels.map(({ label, value, href, Icon, tile }) => (
                 <li key={label}>
                   <a

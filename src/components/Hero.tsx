@@ -81,10 +81,10 @@ const Hero: React.FC = () => {
 
       <div className="container relative z-10 mx-auto flex flex-1 items-center px-4 sm:px-6 lg:px-8">
         <div className="flex w-full flex-col-reverse items-center justify-between gap-14 md:flex-row">
-          <div className="text-center md:w-[55%] md:pt-28 md:text-left">
+          <div className="w-full min-w-0 text-center md:w-[55%] md:pt-28 md:text-left">
             {/* Letrero "ABIERTO": en escritorio cuelga del logo (Header); en móvil, aquí. */}
             <div className="mb-6 inline-flex origin-top animate-swing flex-col items-center motion-reduce:animate-none md:hidden">
-              <svg width="200" height="34" viewBox="0 0 200 34" aria-hidden="true" className="text-slate-400 dark:text-slate-500">
+              <svg viewBox="0 0 200 34" aria-hidden="true" className="h-auto w-[12.5rem] text-slate-400 dark:text-slate-500">
                 <line x1="100" y1="5" x2="24" y2="34" stroke="currentColor" strokeWidth="1.5" />
                 <line x1="100" y1="5" x2="176" y2="34" stroke="currentColor" strokeWidth="1.5" />
                 <circle cx="100" cy="5" r="4.5" className="fill-slate-500 dark:fill-slate-400" />
@@ -93,13 +93,13 @@ const Hero: React.FC = () => {
             </div>
 
             {/* Rol como comentario de código */}
-            <p className="mb-4 flex items-center justify-center gap-3 font-mono text-sm font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400 md:justify-start">
-              <span className="h-px w-10 bg-gradient-to-r from-red-500 to-orange-500" />
+            <p className="mb-4 flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] sm:gap-3 sm:text-sm sm:tracking-[0.25em] text-slate-500 dark:text-slate-400 md:justify-start">
+              <span className="h-px w-6 bg-gradient-to-r sm:w-10 from-red-500 to-orange-500" />
               Ingeniero en Informática
             </p>
 
             {/* Nombre en una sola línea con trazo dibujado */}
-            <h1 className="mb-8 whitespace-nowrap font-heading text-[clamp(2.1rem,5vw,4.5rem)] font-extrabold leading-none tracking-tight text-dark dark:text-light">
+            <h1 className="mb-8 whitespace-nowrap font-heading text-[clamp(1.6rem,10vw,2.25rem)] md:text-[clamp(2.1rem,5vw,4.5rem)] font-extrabold leading-none tracking-tight text-dark dark:text-light">
               Nicolas{' '}
               <span className="relative inline-block">
                 <span className="text-gradient">Grajales</span>
@@ -130,7 +130,7 @@ const Hero: React.FC = () => {
             </h1>
 
             {/* Rol animado en una mini ventana de código */}
-            <div className="mx-auto mb-6 flex w-full max-w-[30rem] items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-left font-mono text-sm shadow-lg shadow-orange-500/5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 md:mx-0">
+            <div className="mx-auto mb-6 flex min-h-[4.75rem] w-full max-w-[30rem] items-center lg:min-h-0 lg:max-w-[33rem] gap-3 rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-left font-mono text-xs shadow-lg sm:text-sm shadow-orange-500/5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 md:mx-0">
               <span className="flex flex-shrink-0 gap-1.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
@@ -178,7 +178,7 @@ const Hero: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-8 md:justify-start">
-              <dl className="flex gap-8">
+              <dl className="flex flex-wrap justify-center gap-x-5 gap-y-4 sm:gap-8 md:justify-start md:gap-x-5 lg:gap-x-8">
                 {STATS.map((s) => (
                   <div key={s.label}>
                     <dt className="sr-only">{s.label}</dt>
@@ -187,7 +187,7 @@ const Hero: React.FC = () => {
                   </div>
                 ))}
               </dl>
-              <div className="hidden h-12 w-px bg-slate-300 dark:bg-slate-700 sm:block" />
+              <div className="hidden h-12 w-px bg-slate-300 dark:bg-slate-700 xl:block" />
               <div className="flex items-center gap-2">
                 {[
                   { href: 'https://github.com/nicolasgrajaleshoyos', label: 'GitHub', Icon: GitHubIcon },
@@ -211,7 +211,7 @@ const Hero: React.FC = () => {
 
           {/* Foto: tarjeta limpia a su resolución real, cara despejada */}
           <div className="flex justify-center md:w-[45%]">
-            <div className="group relative w-64 sm:w-72 lg:w-80">
+            <div className="group relative w-[min(16rem,60vw)] sm:w-72 lg:w-80">
               <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-orange-400 via-orange-500 to-amber-500 opacity-40 blur-3xl" />
               <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-orange-400 to-amber-500 opacity-80 transition-transform duration-500 group-hover:translate-x-5 group-hover:translate-y-5 group-hover:rotate-6" />
               <div className="relative rounded-[2rem] bg-gradient-to-br from-orange-400 via-orange-500 to-amber-500 p-[3px] shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
@@ -235,7 +235,7 @@ const Hero: React.FC = () => {
               {FLOATING.map(({ icon: Icon, label, color, pos, delay }) => (
                 <div
                   key={label}
-                  className={`absolute ${pos} hidden items-center gap-2 rounded-2xl border border-white/60 bg-white/90 px-3 py-2 text-sm font-semibold text-dark shadow-xl animate-float motion-reduce:animate-none dark:border-slate-700/60 dark:bg-slate-900/90 dark:text-light lg:flex`}
+                  className={`absolute ${pos} hidden items-center gap-2 rounded-2xl border border-white/60 bg-white/90 px-3 py-2 text-sm font-semibold text-dark shadow-xl animate-float motion-reduce:animate-none dark:border-slate-700/60 dark:bg-slate-900/90 dark:text-light xl:flex`}
                   style={{ animationDelay: delay }}
                 >
                   <Icon className={`h-5 w-5 ${color}`} aria-hidden="true" />

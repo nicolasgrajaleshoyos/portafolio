@@ -98,7 +98,8 @@ const About: React.FC = () => {
         }
       },
       {
-        threshold: 0.1,
+        // Sin porcentaje: la sección es más alta que 10 pantallas en móviles horizontales.
+        threshold: 0,
       }
     );
 
@@ -140,7 +141,7 @@ const About: React.FC = () => {
                 <img
                   src="/icons/foto_sobre_mi_640.webp"
                   srcSet="/icons/foto_sobre_mi_640.webp 640w, /icons/foto_sobre_mi_900.webp 900w"
-                  sizes="320px"
+                  sizes="(min-width: 1920px) 17vw, 320px"
                   alt="Nicolas Grajales"
                   width={320}
                   height={320}
@@ -186,7 +187,7 @@ const About: React.FC = () => {
         {/* 🎓 Formación & Certificaciones */}
         <div className="my-24">
           <Reveal className="text-center mb-12">
-            <h3 className="text-2xl md:text-3xl font-extrabold font-heading text-dark dark:text-light flex items-center justify-center gap-3">
+            <h3 className="text-2xl md:text-3xl font-extrabold font-heading text-dark dark:text-light flex flex-wrap items-center justify-center gap-x-3">
               <GraduationCapIcon className="w-8 h-8 text-primary" />
               Educación & <span className="text-gradient">Formación</span>
             </h3>
@@ -238,7 +239,7 @@ const About: React.FC = () => {
                         <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${isSchool ? 'bg-orange-500/10 text-orange-500' : 'bg-amber-500/10 text-amber-500'} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}>
                           {isSchool ? <GraduationCapIcon className="h-6 w-6" /> : <AwardIcon className="h-6 w-6" />}
                         </span>
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        <span className="text-[0.625rem] font-bold uppercase tracking-widest text-slate-400">
                           {isSchool ? 'Bachiller' : 'Certificado'}
                         </span>
                       </div>

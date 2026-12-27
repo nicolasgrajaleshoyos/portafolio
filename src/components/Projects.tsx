@@ -86,7 +86,7 @@ const ProjectRow: React.FC<{ project: Project; index: number }> = ({ project, in
   const repoPath = project.codeUrl?.replace(/^https?:\/\//, '') ?? 'proyecto';
 
   return (
-    <article className={`group grid items-center gap-10 lg:grid-cols-12 lg:gap-14`}>
+    <article className={`group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14`}>
       {/* 🖥 Captura en ventana de navegador con inclinación 3D */}
       <div className={`relative lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
         <div className={`absolute -inset-4 rounded-[2rem] bg-gradient-to-br ${accent.grad} opacity-25 blur-2xl transition-opacity duration-500 group-hover:opacity-50`} />
@@ -98,7 +98,7 @@ const ProjectRow: React.FC<{ project: Project; index: number }> = ({ project, in
             <span className="h-3 w-3 rounded-full bg-red-400" />
             <span className="h-3 w-3 rounded-full bg-amber-400" />
             <span className="h-3 w-3 rounded-full bg-emerald-400" />
-            <span className="ml-3 flex-1 truncate rounded-md bg-white px-3 py-1 font-mono text-[11px] text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+            <span className="ml-3 flex-1 truncate rounded-md bg-white px-3 py-1 font-mono text-[0.6875rem] text-slate-500 dark:bg-slate-900 dark:text-slate-400">
               <FaLock className="mr-1.5 inline h-2.5 w-2.5 -translate-y-px text-emerald-500" aria-hidden="true" />{repoPath}
             </span>
           </div>

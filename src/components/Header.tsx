@@ -171,10 +171,10 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
               {/* Letrero "ABIERTO" colgando del logo; se recoge al hacer scroll */}
               <div
                 aria-hidden={isScrolled}
-                className={`pointer-events-none absolute left-1/2 top-full -mt-1 hidden -translate-x-1/2 md:flex md:justify-center transition-all duration-500 ease-out ${isScrolled ? '-translate-y-8 opacity-0' : 'translate-y-0 opacity-100'}`}
+                className={`pointer-events-none absolute left-1/2 top-full -mt-1 hidden origin-top -translate-x-1/2 scale-75 min-[1700px]:scale-100 md:flex md:justify-center transition-all duration-500 ease-out ${isScrolled ? '-translate-y-8 opacity-0' : 'translate-y-0 opacity-100'}`}
               >
                 <div className="origin-top animate-swing motion-reduce:animate-none">
-                  <svg width="200" height="44" viewBox="0 0 200 44" aria-hidden="true" className="block text-slate-400 dark:text-slate-500">
+                  <svg viewBox="0 0 200 44" aria-hidden="true" className="block h-auto w-[12.5rem] text-slate-400 dark:text-slate-500">
                     <line x1="50" y1="3" x2="22" y2="44" stroke="currentColor" strokeWidth="1.5" />
                     <line x1="150" y1="3" x2="178" y2="44" stroke="currentColor" strokeWidth="1.5" />
                     <circle cx="50" cy="3" r="3" className="fill-slate-500 dark:fill-slate-400" />
