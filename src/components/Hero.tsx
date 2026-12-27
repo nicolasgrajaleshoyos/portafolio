@@ -66,7 +66,7 @@ const ROLES = ['Desarrollador Full Stack', 'Creador de experiencias digitales', 
 
 const TypedRole: React.FC = () => {
   const typedText = useTypingEffect(ROLES, 100, 50, 2000);
-  return <TypedRole />;
+  return <span className="text-emerald-600 dark:text-emerald-400">"{typedText}</span>;
 };
 
 const Hero: React.FC = () => {
