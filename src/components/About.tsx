@@ -138,7 +138,9 @@ const About: React.FC = () => {
               <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-orange-400 to-amber-500 opacity-60 rounded-2xl transform -rotate-6 transition-transform duration-500 group-hover:rotate-0"></div>
               <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-100 dark:border-slate-700">
                 <img
-                  src="/icons/foto_sobre_mi.webp"
+                  src="/icons/foto_sobre_mi_640.webp"
+                  srcSet="/icons/foto_sobre_mi_640.webp 640w, /icons/foto_sobre_mi_900.webp 900w"
+                  sizes="320px"
                   alt="Nicolas Grajales"
                   width={320}
                   height={320}
