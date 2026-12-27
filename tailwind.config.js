@@ -12,8 +12,8 @@ export default {
         heading: ['Poppins', 'sans-serif'],
       },
       colors: {
-        'primary': '#06b6d4', // Cyan 500
-        'primary-hover': '#0891b2', // Cyan 600
+        'primary': '#ef4444', // Cyan 500
+        'primary-hover': '#dc2626', // Cyan 600
         'dark': '#0f172a', // Slate 900
         'medium': '#64748b', // Slate 500
         'light': '#f1f5f9', // Slate 100

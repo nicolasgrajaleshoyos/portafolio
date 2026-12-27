@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(rootDir, 'dist');
@@ -73,11 +74,38 @@ const ROUTE_META = {
   },
 };
 
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt', '.md', '.xml']);
+// ponytail: caché en memoria sin límite; basta para un sitio pequeño (se vacía al reiniciar).
+const compressedCache = new Map();
+
+// Envía el cuerpo comprimido con brotli/gzip si el navegador lo acepta.
+function sendBody(req, res, headers, body, cacheKey) {
+  const accept = req.headers['accept-encoding'] || '';
+  const encoding = /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : null;
+  headers.Vary = headers.Vary ? `${headers.Vary}, Accept-Encoding` : 'Accept-Encoding';
+  if (!encoding) {
+    res.writeHead(200, headers);
+    res.end(req.method === 'HEAD' ? '' : body);
+    return;
+  }
+  const key = `${cacheKey}|${encoding}`;
+  let out = compressedCache.get(key);
+  if (!out) {
+    out = encoding === 'br'
+      ? zlib.brotliCompressSync(body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } })
+      : zlib.gzipSync(body, { level: 9 });
+    compressedCache.set(key, out);
+  }
+  headers['Content-Encoding'] = encoding;
+  res.writeHead(200, headers);
+  res.end(req.method === 'HEAD' ? '' : out);
+}
+
 const LINK_HEADER = '</llms.txt>; rel="alternate"; type="text/plain"; title="LLMs.txt", </index.md>; rel="alternate"; type="text/markdown"; title="Markdown"';
 
 function getCacheControl(urlPath) {
   if (urlPath.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
-  if (urlPath.startsWith('/icons/') || urlPath === '/favicon.svg') return 'public, max-age=604800';
+  if (urlPath.startsWith('/icons/') || urlPath === '/favicon.svg') return 'public, max-age=2592000';
   return 'no-cache';
 }
 
@@ -170,6 +198,12 @@ const server = http.createServer((req, res) => {
   const relativePath = normalizedPath === '/' ? 'index.html' : normalizedPath.replace(/^\/+/, '');
   const resolvedPath = path.resolve(distDir, relativePath);
 
+  if (path.basename(resolvedPath).startsWith('.ht')) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not Found');
+    return;
+  }
+
   if (resolvedPath !== distDir && !resolvedPath.startsWith(distDir + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
@@ -193,16 +227,16 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    const baseHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    const indexPath = path.join(distDir, 'index.html');
+    const baseHtml = fs.readFileSync(indexPath, 'utf8');
     const html = renderRouteHtml(baseHtml, normalizedPath, routeMeta);
-    res.writeHead(200, {
+    sendBody(req, res, {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-cache',
       'Vary': 'Accept',
       'Link': LINK_HEADER,
       'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
-    });
-    res.end(req.method === 'HEAD' ? '' : html);
+    }, html, `${normalizedPath}|${fs.statSync(indexPath).mtimeMs}`);
     return;
   }
 
@@ -221,10 +255,18 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(resolvedPath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  res.writeHead(200, {
+  const headers = {
     'Content-Type': contentType,
     'Cache-Control': getCacheControl(normalizedPath),
-  });
+  };
+
+  if (COMPRESSIBLE.has(ext)) {
+    const stat = fs.statSync(resolvedPath);
+    sendBody(req, res, headers, fs.readFileSync(resolvedPath), `${resolvedPath}|${stat.mtimeMs}`);
+    return;
+  }
+
+  res.writeHead(200, headers);
 
   if (req.method === 'HEAD') {
     res.end();

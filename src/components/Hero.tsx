@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { GitHubIcon, LinkedInIcon, EmailIcon, DownloadIcon } from '@/components/Icons/SocialIcons.tsx';
 import { CONTACT_EMAIL } from '@/config';
+import OpenSign from '@/components/OpenSign';
+import { SiReact, SiTypescript, SiSpringboot, SiNodedotjs } from 'react-icons/si';
+import { FaLocationDot } from 'react-icons/fa6';
 
 const useTypingEffect = (words: string[], typeSpeed = 150, deleteSpeed = 100, delay = 1000) => {
   const [text, setText] = useState(words[0]);
@@ -43,111 +46,216 @@ const useTypingEffect = (words: string[], typeSpeed = 150, deleteSpeed = 100, de
 };
 
 
-const Hero: React.FC = () => {
-  const typedText = useTypingEffect(
-    ['Desarrollador Full Stack', 'Creador de experiencias digitales', 'Entusiasta de la tecnología y el hacking ético'],
-    100, 50, 2000
-  );
+const MARQUEE = ['React', 'TypeScript', 'Node.js', 'Spring Boot', 'Laravel', 'PostgreSQL', 'Tailwind CSS', 'Docker', 'Python', 'Next.js', 'MongoDB', 'Git'];
 
+const FLOATING = [
+  // Posicionadas fuera de la tarjeta: solo rozan el borde, nunca la cara.
+  { icon: SiReact, label: 'React', color: 'text-sky-500', pos: '-left-24 top-8', delay: '0s' },
+  { icon: SiTypescript, label: 'TypeScript', color: 'text-blue-600', pos: '-right-28 top-20', delay: '1.5s' },
+  { icon: SiSpringboot, label: 'Spring Boot', color: 'text-green-500', pos: '-left-28 bottom-28', delay: '3s' },
+  { icon: SiNodedotjs, label: 'Node.js', color: 'text-emerald-500', pos: '-right-24 bottom-16', delay: '4.5s' },
+];
+
+const STATS = [
+  { value: '+3', label: 'Años programando' },
+  { value: '10+', label: 'Proyectos' },
+  { value: '18+', label: 'Tecnologías' },
+];
+
+const ROLES = ['Desarrollador Full Stack', 'Creador de experiencias digitales', 'Entusiasta del hacking ético'];
+
+const TypedRole: React.FC = () => {
+  const typedText = useTypingEffect(ROLES, 100, 50, 2000);
+  return <TypedRole />;
+};
+
+const Hero: React.FC = () => {
   return (
-    <section
-      id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16 md:pt-24"
-    >
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-100 via-white to-blue-100 dark:from-slate-900 dark:via-dark dark:to-slate-800"></div>
-      <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.22)_0%,transparent_70%)]"></div>
-      <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.22)_0%,transparent_70%)]"></div>
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-          
-          <div className="md:w-1/2 text-center md:text-left">
-            {/* 🟢 Badge de Disponibilidad */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm shadow-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-              </span>
-              Disponible para nuevos proyectos & empleo
+    <section id="home" className="relative flex min-h-screen flex-col overflow-hidden pt-28 md:pt-24">
+      {/* Fondo: aurora + rejilla */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-orange-50 via-white to-white dark:from-[#050b1a] dark:via-dark dark:to-dark" />
+      <div className="absolute inset-0 -z-10 bg-grid" />
+      <div className="pointer-events-none absolute -z-10 -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.4)_0%,transparent_65%)] dark:bg-[radial-gradient(circle,rgba(249,115,22,0.2)_0%,transparent_65%)] will-change-transform animate-aurora" />
+      <div className="pointer-events-none absolute -z-10 top-1/3 -right-40 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.4)_0%,transparent_65%)] dark:bg-[radial-gradient(circle,rgba(217,119,6,0.2)_0%,transparent_65%)] will-change-transform animate-aurora [animation-delay:-6s]" />
+      <div className="pointer-events-none absolute -z-10 -bottom-40 left-1/3 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.3)_0%,transparent_65%)] dark:bg-[radial-gradient(circle,rgba(234,88,12,0.2)_0%,transparent_65%)] will-change-transform animate-aurora [animation-delay:-12s]" />
+
+      <div className="container relative z-10 mx-auto flex flex-1 items-center px-4 sm:px-6 lg:px-8">
+        <div className="flex w-full flex-col-reverse items-center justify-between gap-14 md:flex-row">
+          <div className="text-center md:w-[55%] md:pt-28 md:text-left">
+            {/* Letrero "ABIERTO": en escritorio cuelga del logo (Header); en móvil, aquí. */}
+            <div className="mb-6 inline-flex origin-top animate-swing flex-col items-center motion-reduce:animate-none md:hidden">
+              <svg width="200" height="34" viewBox="0 0 200 34" aria-hidden="true" className="text-slate-400 dark:text-slate-500">
+                <line x1="100" y1="5" x2="24" y2="34" stroke="currentColor" strokeWidth="1.5" />
+                <line x1="100" y1="5" x2="176" y2="34" stroke="currentColor" strokeWidth="1.5" />
+                <circle cx="100" cy="5" r="4.5" className="fill-slate-500 dark:fill-slate-400" />
+              </svg>
+              <OpenSign />
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-dark dark:text-light leading-tight mb-4">
-              Hola, soy <span className="whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600 dark:from-primary dark:to-cyan-300">Nicolas Grajales</span>
-            </h1>
-            
-            <p className="text-lg md:text-2xl text-medium dark:text-slate-300 mb-8 min-h-[3.5rem] flex items-center justify-center md:justify-start">
-              <span className="font-semibold">{typedText}</span>
-              <span className="inline-block w-0.5 h-6 sm:h-7 ml-1 bg-primary animate-blink"></span>
+            {/* Rol como comentario de código */}
+            <p className="mb-4 flex items-center justify-center gap-3 font-mono text-sm font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400 md:justify-start">
+              <span className="h-px w-10 bg-gradient-to-r from-red-500 to-orange-500" />
+              Ingeniero en Informática
             </p>
 
-            {/* 🔘 Botones de Acción (CTAs) */}
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-8">
+            {/* Nombre en una sola línea con trazo dibujado */}
+            <h1 className="mb-8 whitespace-nowrap font-heading text-[clamp(2.1rem,5vw,4.5rem)] font-extrabold leading-none tracking-tight text-dark dark:text-light">
+              Nicolas{' '}
+              <span className="relative inline-block">
+                <span className="text-gradient">Grajales</span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 24"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-3 left-0 h-[0.3em] w-full overflow-visible"
+                >
+                  <path
+                    d="M4 16 C 60 4, 120 4, 170 12 S 260 20, 296 8"
+                    fill="none"
+                    stroke="url(#hero-stroke)"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    pathLength={1}
+                    className="animate-draw motion-reduce:animate-none"
+                  />
+                  <defs>
+                    <linearGradient id="hero-stroke" x1="0" x2="1">
+                      <stop offset="0" stopColor="#ef4444" />
+                      <stop offset="1" stopColor="#f97316" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+              <span className="text-red-500">.</span>
+            </h1>
+
+            {/* Rol animado en una mini ventana de código */}
+            <div className="mx-auto mb-6 flex w-full max-w-[30rem] items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-left font-mono text-sm shadow-lg shadow-orange-500/5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 md:mx-0">
+              <span className="flex flex-shrink-0 gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              </span>
+              <span className="min-w-0">
+                <span className="text-orange-600 dark:text-amber-400">const</span>{' '}
+                <span className="text-dark dark:text-light">rol</span>{' '}
+                <span className="text-slate-400">=</span>{' '}
+                <TypedRole />
+                <span className="ml-px inline-block h-5 w-2 translate-y-1 animate-blink bg-red-500" />
+                <span className="text-emerald-600 dark:text-emerald-400">"</span>
+              </span>
+            </div>
+
+            <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-medium dark:text-slate-400 md:mx-0 md:text-lg">
+              Convierto ideas en productos web{' '}
+              <mark className="rounded bg-transparent bg-gradient-to-t from-orange-500/25 to-transparent bg-[length:100%_45%] bg-bottom bg-no-repeat px-0.5 font-semibold text-dark dark:text-light">
+                rápidos y escalables
+              </mark>
+              , con un diseño que{' '}
+              <mark className="rounded bg-transparent bg-gradient-to-t from-orange-500/25 to-transparent bg-[length:100%_45%] bg-bottom bg-no-repeat px-0.5 font-semibold text-dark dark:text-light">
+                se siente
+              </mark>
+              .
+            </p>
+
+            <div className="mb-10 flex flex-wrap items-center justify-center gap-4 md:justify-start">
               <a
                 href="#projects"
-                className="px-6 py-3.5 rounded-xl bg-cyan-700 text-white font-bold shadow-lg shadow-cyan-700/25 hover:bg-cyan-800 hover:shadow-xl hover:shadow-cyan-700/30 transform hover:-translate-y-0.5 transition-all duration-300 text-base"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-red-600 via-orange-600 to-amber-600 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-orange-600/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-amber-600/30"
               >
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 Ver Proyectos
+                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </a>
-
               <a
                 href="/cv.pdf"
                 download="CV_Nicolas_Grajales.pdf"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 text-dark dark:text-light font-bold border border-slate-200 dark:border-slate-700 shadow-md hover:bg-slate-50 dark:hover:bg-slate-700/80 hover:border-primary/50 transform hover:-translate-y-0.5 transition-all duration-300 text-base"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/70 px-7 py-3.5 text-base font-bold text-dark backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-900/60 dark:text-light dark:hover:border-primary"
               >
-                <DownloadIcon className="w-5 h-5 text-primary" />
+                <DownloadIcon className="h-5 w-5 text-primary" />
                 Descargar CV
               </a>
             </div>
 
-            {/* 🌐 Redes Sociales Rápidas */}
-            <div className="flex items-center justify-center md:justify-start gap-5 pt-2 border-t border-slate-200/60 dark:border-slate-800/80">
-              <span className="text-xs uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500">Sígueme:</span>
-              <a
-                href="https://github.com/nicolasgrajaleshoyos"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200"
-              >
-                <GitHubIcon className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/nicolas-grajales-hoyos-12182a353/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200"
-              >
-                <LinkedInIcon className="w-5 h-5" />
-              </a>
-              <a
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Email"
-                className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200"
-              >
-                <EmailIcon className="w-5 h-5" />
-              </a>
+            <div className="flex flex-wrap items-center justify-center gap-8 md:justify-start">
+              <dl className="flex gap-8">
+                {STATS.map((s) => (
+                  <div key={s.label}>
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd className="font-heading text-3xl font-extrabold text-dark dark:text-light">{s.value}</dd>
+                    <dd className="text-xs font-medium uppercase tracking-wider text-slate-500">{s.label}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="hidden h-12 w-px bg-slate-300 dark:bg-slate-700 sm:block" />
+              <div className="flex items-center gap-2">
+                {[
+                  { href: 'https://github.com/nicolasgrajaleshoyos', label: 'GitHub', Icon: GitHubIcon },
+                  { href: 'https://www.linkedin.com/in/nicolas-grajales-hoyos-12182a353/', label: 'LinkedIn', Icon: LinkedInIcon },
+                  { href: `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`, label: 'Email', Icon: EmailIcon },
+                ].map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="rounded-xl border border-slate-200 bg-white/80 p-2.5 text-slate-600 transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:text-primary dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="md:w-1/2 flex justify-center">
-             <div className="relative group">
-                <div className="absolute -inset-1.5 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-white dark:border-slate-700 bg-white">
+          {/* Foto: tarjeta limpia a su resolución real, cara despejada */}
+          <div className="flex justify-center md:w-[45%]">
+            <div className="group relative w-64 sm:w-72 lg:w-80">
+              <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-orange-400 via-orange-500 to-amber-500 opacity-40 blur-3xl" />
+              <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-orange-400 to-amber-500 opacity-80 transition-transform duration-500 group-hover:translate-x-5 group-hover:translate-y-5 group-hover:rotate-6" />
+              <div className="relative rounded-[2rem] bg-gradient-to-br from-orange-400 via-orange-500 to-amber-500 p-[3px] shadow-2xl transition-transform duration-500 group-hover:-translate-y-1">
+                <div className="aspect-[3/4] overflow-hidden rounded-[calc(2rem-3px)] bg-white">
                   <img
-                    src="/icons/foto_carnet_3x4.webp"
+                    src="/icons/foto_hero.webp"
                     alt="Nicolas Grajales"
-                    width={354}
-                    height={472}
+                    width={640}
+                    height={853}
                     fetchPriority="high"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </div>
+
+              <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/60 bg-white/90 px-4 py-2 text-sm font-semibold text-dark shadow-xl dark:border-slate-700 dark:bg-slate-900/90 dark:text-light">
+                <FaLocationDot className="h-4 w-4 text-red-500" aria-hidden="true" /> Pereira, Colombia
+              </div>
+
+              {FLOATING.map(({ icon: Icon, label, color, pos, delay }) => (
+                <div
+                  key={label}
+                  className={`absolute ${pos} hidden items-center gap-2 rounded-2xl border border-white/60 bg-white/90 px-3 py-2 text-sm font-semibold text-dark shadow-xl animate-float motion-reduce:animate-none dark:border-slate-700/60 dark:bg-slate-900/90 dark:text-light lg:flex`}
+                  style={{ animationDelay: delay }}
+                >
+                  <Icon className={`h-5 w-5 ${color}`} aria-hidden="true" />
+                  {label}
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Cinta de tecnologías */}
+      <div className="relative z-10 mt-12 -rotate-1 border-y border-slate-200 bg-white/90 py-4 dark:border-slate-800 dark:bg-slate-950/90">
+        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
+          {[...MARQUEE, ...MARQUEE].map((t, i) => (
+            <span key={i} aria-hidden={i >= MARQUEE.length} className="flex items-center gap-10 font-heading text-lg font-bold text-slate-400 dark:text-slate-500">
+              {t}
+              <span className="text-gradient">✦</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>

@@ -2,3 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  ::selection { background: rgba(249, 115, 22, 0.35); }
+  html { scrollbar-color: #ef4444 transparent; }
+  body { @apply bg-white text-dark dark:bg-dark dark:text-light; }
+}
+
+@layer components {
+  /* Texto con degradado animado */
+  .text-gradient {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(90deg, #ef4444, #f97316, #ea580c, #ef4444);
+    background-size: 300% 100%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  /* Rejilla de fondo con desvanecido */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(100, 116, 139, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(100, 116, 139, 0.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* Tarjeta con borde degradado y spotlight que sigue al mouse */
+  .glow-card {
+    @apply relative isolate;
+  }
+  .glow-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300;
+    padding: 1px;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), #ef4444, #f59e0b 40%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .glow-card::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-300;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(249, 115, 22, 0.12), transparent 60%);
+  }
+  .glow-card:hover::before,
+  .glow-card:hover::after { @apply opacity-100; }
+
+  /* Título de sección */
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-orange-700 dark:text-orange-300 mb-4;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(8%, -6%) scale(1.15); }
+  66% { transform: translate(-6%, 8%) scale(0.9); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes neon {
+  0%, 100% { text-shadow: 0 0 4px #34d399, 0 0 12px #10b981, 0 0 28px #10b981; opacity: 1; }
+  92% { text-shadow: 0 0 4px #34d399, 0 0 12px #10b981, 0 0 28px #10b981; opacity: 1; }
+  94% { opacity: 0.4; text-shadow: none; }
+  96% { text-shadow: 0 0 4px #34d399, 0 0 12px #10b981, 0 0 28px #10b981; opacity: 1; }
+}
+@keyframes draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.animate-aurora { animation: aurora 18s ease-in-out infinite; }
+.animate-swing { animation: swing 4s ease-in-out infinite; }
+.animate-neon { animation: neon 4s linear infinite; }
+.animate-draw { animation: draw 1.2s 0.4s ease-out both; }
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora, .animate-swing, .animate-neon, .animate-marquee, .text-gradient { animation: none; }
+}

@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import OpenSign from '@/components/OpenSign';
 
 const SECTIONS = ['home', 'about', 'projects', 'contact'];
 
@@ -73,17 +74,22 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    // Un cálculo por frame como máximo; la barra se mueve sin re-renderizar React.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const scrollY = window.scrollY;
       setIsScrolled(scrollY > 10);
       setShowTop(scrollY > 400);
 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? (scrollY / docHeight) * 100 : 0);
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${docHeight > 0 ? scrollY / docHeight : 0})`;
+      }
 
       // Sección activa: la última cuya parte superior ya pasó el umbral.
       const offset = 120;
@@ -96,9 +102,15 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
       }
       setActiveSection(current);
     };
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -142,24 +154,35 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 shadow-md backdrop-blur-md dark:bg-dark/80' : 'bg-transparent'}`}>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/70 shadow-lg shadow-orange-500/5 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60 dark:bg-dark/70' : 'bg-transparent'}`}>
         <div className="h-1 w-full bg-transparent">
           <div
-            className="h-full bg-primary transition-[width] duration-150 ease-out"
-            style={{ width: `${scrollProgress}%` }}
-            role="progressbar"
-            aria-label="Progreso de scroll"
-            aria-valuenow={Math.round(scrollProgress)}
-            aria-valuemin={0}
-            aria-valuemax={100}
+            ref={progressRef}
+            aria-hidden="true"
+            className="h-full origin-left scale-x-0 bg-gradient-to-r from-red-500 via-orange-500 to-amber-500 will-change-transform"
           />
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex-shrink-0">
+            <div className="relative flex-shrink-0">
               <a href="#home" onClick={handleNavClick} className="text-2xl font-extrabold font-heading text-dark dark:text-light inline-block transition-transform duration-300 ease-in-out hover:scale-105 hover:-rotate-3">
-                Nicolas Grajales<span className="text-primary">.</span>
+                <span className="text-gradient">&lt;</span>Nicolas<span className="text-gradient">/&gt;</span>
               </a>
+              {/* Letrero "ABIERTO" colgando del logo; se recoge al hacer scroll */}
+              <div
+                aria-hidden={isScrolled}
+                className={`pointer-events-none absolute left-1/2 top-full -mt-1 hidden -translate-x-1/2 md:flex md:justify-center transition-all duration-500 ease-out ${isScrolled ? '-translate-y-8 opacity-0' : 'translate-y-0 opacity-100'}`}
+              >
+                <div className="origin-top animate-swing motion-reduce:animate-none">
+                  <svg width="200" height="44" viewBox="0 0 200 44" aria-hidden="true" className="block text-slate-400 dark:text-slate-500">
+                    <line x1="50" y1="3" x2="22" y2="44" stroke="currentColor" strokeWidth="1.5" />
+                    <line x1="150" y1="3" x2="178" y2="44" stroke="currentColor" strokeWidth="1.5" />
+                    <circle cx="50" cy="3" r="3" className="fill-slate-500 dark:fill-slate-400" />
+                    <circle cx="150" cy="3" r="3" className="fill-slate-500 dark:fill-slate-400" />
+                  </svg>
+                  <OpenSign />
+                </div>
+              </div>
             </div>
             <div className="hidden md:flex items-center">
               <nav className="ml-10 flex items-baseline space-x-4">
@@ -200,7 +223,7 @@ const Header: React.FC<HeaderProps> = ({ theme, toggleTheme }) => {
       <button
         onClick={scrollToTop}
         aria-label="Volver arriba"
-        className={`fixed bottom-6 right-6 z-50 p-3 rounded-full bg-cyan-700 text-white shadow-lg hover:bg-cyan-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-300 ${showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+        className={`fixed bottom-6 right-6 z-50 p-3 rounded-full bg-red-700 text-white shadow-lg hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-300 ${showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
           }`}
       >
         <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">

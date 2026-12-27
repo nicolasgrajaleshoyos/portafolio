@@ -13,7 +13,7 @@ const LegalNotice: React.FC<LegalNoticeProps> = ({ page }) => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
         <a
           href="/"
-          className="inline-block text-sm font-semibold text-cyan-700 dark:text-cyan-400 hover:underline mb-6"
+          className="inline-block text-sm font-semibold text-red-700 dark:text-orange-400 hover:underline mb-6"
         >
           ← Volver al inicio
         </a>
@@ -32,7 +32,7 @@ const LegalNotice: React.FC<LegalNoticeProps> = ({ page }) => {
             <h2 className="text-xl font-bold font-heading text-dark dark:text-light pt-2">Contacto</h2>
             <p>
               Para consultas profesionales o legales puedes escribir a{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-cyan-700 dark:text-cyan-400 underline">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-700 dark:text-orange-400 underline">
                 {CONTACT_EMAIL}
               </a>.
             </p>
@@ -49,7 +49,7 @@ const LegalNotice: React.FC<LegalNoticeProps> = ({ page }) => {
             <h2 className="text-xl font-bold font-heading text-dark dark:text-light pt-2">Responsable de contacto</h2>
             <p>
               Si envías un correo a{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-cyan-700 dark:text-cyan-400 underline">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-red-700 dark:text-orange-400 underline">
                 {CONTACT_EMAIL}
               </a>, tus datos se usarán exclusivamente para responder tu solicitud.
             </p>

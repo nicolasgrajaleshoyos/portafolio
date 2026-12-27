@@ -2,16 +2,17 @@ import React, { useState } from 'react';
 import { type Project } from '@/types';
 import { GitHubIcon, ExternalLinkIcon } from '@/components/Icons/SocialIcons.tsx';
 import Reveal from '@/components/Reveal';
+import { FaLock } from 'react-icons/fa6';
 
 const projects: Project[] = [
   {
     id: 5,
     title: 'Portal Web Institucional FONCALDAS',
     description: 'Administración, optimización y mejora continua del sitio web institucional del Fondo de Empleados FONCALDAS (Práctica Profesional, Manizales). Mejoras en rendimiento, accesibilidad, navegación y gestión de contenidos.',
-    imageUrl: '/foncaldas.jpg',
+    imageUrl: '/icons/foncaldas.webp',
     tags: ['Web', 'UI/UX', 'Optimización', 'Práctica Profesional'],
     category: 'fullstack',
-    badge: '💼 Práctica Profesional',
+    badge: 'Práctica Profesional',
     codeUrl: 'https://github.com/nicolasgrajaleshoyos/FonCaldas',
   },
   {
@@ -21,7 +22,7 @@ const projects: Project[] = [
     imageUrl: '/icons/backend.webp',
     tags: ['Spring Boot', 'Java', 'PostgreSQL', 'REST API'],
     category: 'backend',
-    badge: '🎓 Académico & DSS',
+    badge: 'Académico & DSS',
     codeUrl: 'https://github.com/nicolasgrajaleshoyos/DSS-Comparador-de-Pa-ses-Backend',
   },
   {
@@ -31,7 +32,7 @@ const projects: Project[] = [
     imageUrl: '/icons/frontend.webp',
     tags: ['TypeScript', 'Tailwind CSS', 'JavaScript', 'Chart.js'],
     category: 'frontend',
-    badge: '🎓 Académico & DSS',
+    badge: 'Académico & DSS',
     codeUrl: 'https://github.com/nicolasgrajaleshoyos/DSS-Comparador-de-Pa-ses-Frontend',
   },
   {
@@ -41,7 +42,7 @@ const projects: Project[] = [
     imageUrl: '/icons/portafolio.webp',
     tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vite'],
     category: 'fullstack',
-    badge: '🚀 En Producción',
+    badge: 'En Producción',
     codeUrl: 'https://github.com/nicolasgrajaleshoyos/portafolio',
   },
   {
@@ -51,7 +52,7 @@ const projects: Project[] = [
     imageUrl: '/icons/arepas.webp',
     tags: ['Laravel', 'Laravel Native', 'PHP', 'MySQL'],
     category: 'fullstack',
-    badge: '🏢 Impacto Real en Negocio',
+    badge: 'Impacto Real en Negocio',
     codeUrl: 'https://github.com/nicolasgrajaleshoyos/arpas_el_buen_sabor',
   },
 ];
@@ -65,101 +66,117 @@ const categories: { label: string; value: CategoryFilter }[] = [
   { label: 'Frontend', value: 'frontend' },
 ];
 
-const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
+const ACCENTS: Record<NonNullable<Project['category']>, { grad: string; text: string; glow: string }> = {
+  fullstack: { grad: 'from-emerald-500 to-green-600', text: 'text-emerald-600 dark:text-emerald-300', glow: 'shadow-emerald-500/30' },
+  backend: { grad: 'from-amber-500 to-orange-600', text: 'text-amber-600 dark:text-amber-300', glow: 'shadow-amber-500/30' },
+  frontend: { grad: 'from-sky-500 to-blue-600', text: 'text-blue-600 dark:text-sky-300', glow: 'shadow-blue-500/30' },
+};
+
+const CATEGORY_LABEL: Record<NonNullable<Project['category']>, string> = {
+  fullstack: 'Full Stack',
+  backend: 'Backend',
+  frontend: 'Frontend',
+};
+
+const ProjectRow: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
   const [loaded, setLoaded] = useState(false);
+  const category = project.category ?? 'fullstack';
+  const accent = ACCENTS[category];
+  const reversed = index % 2 === 1;
+  const repoPath = project.codeUrl?.replace(/^https?:\/\//, '') ?? 'proyecto';
 
   return (
-    <div
-      className="flex flex-col h-full bg-white dark:bg-dark-secondary rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800 overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5"
-    >
-      <div className="relative overflow-hidden aspect-video bg-slate-100 dark:bg-slate-800">
-        {/* Badge de tipo de proyecto */}
-        {project.badge && (
-          <div className="absolute top-3 left-3 z-20">
-            <span className="inline-block px-3 py-1 text-xs font-bold rounded-full bg-dark/80 dark:bg-dark-secondary/90 text-cyan-300 backdrop-blur-md shadow-md border border-cyan-500/20">
-              {project.badge}
+    <article className={`group grid items-center gap-10 lg:grid-cols-12 lg:gap-14`}>
+      {/* 🖥 Captura en ventana de navegador con inclinación 3D */}
+      <div className={`relative lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
+        <div className={`absolute -inset-4 rounded-[2rem] bg-gradient-to-br ${accent.grad} opacity-25 blur-2xl transition-opacity duration-500 group-hover:opacity-50`} />
+        <div className={`absolute inset-0 ${reversed ? '-translate-x-4' : 'translate-x-4'} translate-y-4 rounded-2xl bg-gradient-to-br ${accent.grad} opacity-70`} />
+        <div
+          className={`relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl ${accent.glow} transition-transform duration-500 ease-out group-hover:-translate-y-2 dark:border-slate-700 dark:bg-slate-900 motion-reduce:transition-none`}
+        >
+          <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800">
+            <span className="h-3 w-3 rounded-full bg-red-400" />
+            <span className="h-3 w-3 rounded-full bg-amber-400" />
+            <span className="h-3 w-3 rounded-full bg-emerald-400" />
+            <span className="ml-3 flex-1 truncate rounded-md bg-white px-3 py-1 font-mono text-[11px] text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+              <FaLock className="mr-1.5 inline h-2.5 w-2.5 -translate-y-px text-emerald-500" aria-hidden="true" />{repoPath}
             </span>
           </div>
-        )}
-
-        {/* 🖼 Imagen con efecto de carga */}
-        <div className="w-full h-full bg-gray-200 dark:bg-slate-700 animate-pulse absolute inset-0" style={{ display: loaded ? 'none' : 'block' }}></div>
-        <img
-          src={project.imageUrl}
-          alt={project.title}
-          width={800}
-          height={450}
-          loading="lazy"
-          decoding="async"
-          onLoad={() => setLoaded(true)}
-          className={`w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105 ${
-            loaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-
-        <div className="absolute bottom-0 left-0 p-5 w-full">
-          <h3 className="text-xl font-bold text-white mb-2 font-heading leading-snug">{project.title}</h3>
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map(tag => (
-              <span key={tag} className="bg-cyan-800/90 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-md backdrop-blur-sm shadow-sm">
-                {tag}
-              </span>
-            ))}
+          <div className="relative min-h-[12rem] overflow-hidden bg-slate-100 dark:bg-slate-800">
+            {!loaded && <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-700" />}
+            <img
+              src={project.imageUrl}
+              alt={`Captura de ${project.title}`}
+              width={1600}
+              height={800}
+              loading="lazy"
+              decoding="async"
+              onLoad={() => setLoaded(true)}
+              className={`block h-auto max-h-[30rem] w-full object-cover object-top transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+            />
           </div>
         </div>
+      </div>
 
-        {/* Acciones flotantes superiores */}
-        <div className="absolute top-3 right-3 z-20 flex gap-2">
+      {/* 📝 Información */}
+      <div className={`relative lg:col-span-5 ${reversed ? 'lg:order-1 lg:text-right' : ''}`}>
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute -top-14 ${reversed ? 'right-0' : 'left-0'} select-none font-heading text-[7rem] font-extrabold leading-none text-transparent opacity-30 [-webkit-text-stroke:2px_currentColor] ${accent.text}`}
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
+
+        <div className={`relative flex flex-wrap items-center gap-2 ${reversed ? 'lg:justify-end' : ''}`}>
+          <span className={`rounded-full bg-gradient-to-r ${accent.grad} px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md`}>
+            {CATEGORY_LABEL[category]}
+          </span>
+          {project.badge && (
+            <span className="rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-semibold text-slate-700 backdrop-blur dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-300">
+              {project.badge}
+            </span>
+          )}
+        </div>
+
+        <h3 className="relative mt-4 font-heading text-2xl font-extrabold leading-tight text-dark dark:text-light sm:text-3xl">
+          {project.title}
+        </h3>
+        <p className="relative mt-4 text-base leading-relaxed text-medium dark:text-slate-400">{project.description}</p>
+
+        <ul className={`relative mt-5 flex flex-wrap gap-2 ${reversed ? 'lg:justify-end' : ''}`} aria-label="Tecnologías">
+          {project.tags.map((tag) => (
+            <li key={tag} className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              {tag}
+            </li>
+          ))}
+        </ul>
+
+        <div className={`relative mt-7 flex flex-wrap gap-3 ${reversed ? 'lg:justify-end' : ''}`}>
+          {project.codeUrl && (
+            <a
+              href={project.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-dark px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:bg-white dark:text-dark"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              Ver código
+            </a>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full bg-white/30 text-white hover:bg-primary backdrop-blur-md transform hover:scale-110 transition-all duration-300 shadow-md"
-              aria-label="Ver demo en vivo"
-              title="Ver demo en vivo"
+              className={`inline-flex items-center gap-2 rounded-xl bg-gradient-to-r ${accent.grad} px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
             >
               <ExternalLinkIcon className="h-4 w-4" />
-            </a>
-          )}
-          {project.codeUrl && (
-            <a
-              href={project.codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full bg-white/30 text-white hover:bg-primary backdrop-blur-md transform hover:scale-110 transition-all duration-300 shadow-md"
-              aria-label="Ver código en GitHub"
-              title="Ver código en GitHub"
-            >
-              <GitHubIcon className="h-4 w-4" />
+              Ver demo
             </a>
           )}
         </div>
       </div>
-
-      <div className="p-6 flex flex-col justify-between flex-grow">
-        <p className="text-medium dark:text-slate-300 text-sm leading-relaxed mb-5">{project.description}</p>
-        
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            {project.category?.toUpperCase() || 'PROYECTO'}
-          </span>
-          {project.codeUrl && (
-            <a
-              href={project.codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-hover transition-colors"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              Explorar Repositorio →
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
+    </article>
   );
 };
 
@@ -172,11 +189,11 @@ const Projects: React.FC = () => {
     : projects.filter(p => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-24 bg-slate-50 dark:bg-dark transition-colors duration-300">
+    <section id="projects" className="relative py-24 bg-slate-50 dark:bg-[#0a1122] transition-colors duration-300">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-primary text-sm font-bold uppercase tracking-widest mb-2 block">Portafolio</span>
-          <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-dark dark:text-light">Proyectos Destacados</h2>
+          <span className="section-eyebrow">Portafolio</span>
+          <h2 className="text-3xl md:text-5xl font-extrabold font-heading text-dark dark:text-light">Proyectos <span className="text-gradient">Destacados</span></h2>
           <p className="text-base sm:text-lg text-medium dark:text-slate-400 mt-4 max-w-2xl mx-auto">
             Soluciones reales, aplicaciones web y arquitecturas diseñadas con código limpio y buenas prácticas.
           </p>
@@ -191,7 +208,7 @@ const Projects: React.FC = () => {
                   onClick={() => setActiveCategory(cat.value)}
                   className={`px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 ${
                     isActive
-                      ? 'bg-cyan-700 text-white shadow-md shadow-cyan-700/25 scale-105'
+                      ? 'bg-gradient-to-r from-red-600 to-amber-600 text-white shadow-lg shadow-orange-600/30 scale-105'
                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -202,10 +219,10 @@ const Projects: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="mx-auto mt-24 flex max-w-6xl flex-col gap-28">
           {filteredProjects.map((project, index) => (
-            <Reveal key={project.id} delay={index * 100}>
-              <ProjectCard project={project} />
+            <Reveal key={project.id}>
+              <ProjectRow project={project} index={index} />
             </Reveal>
           ))}
         </div>
