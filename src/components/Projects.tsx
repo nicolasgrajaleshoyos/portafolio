@@ -6,6 +6,16 @@ import { FaLock } from 'react-icons/fa6';
 
 const projects: Project[] = [
   {
+    id: 7,
+    title: 'Cancheros: Torneos de Fútbol de Barrio',
+    description: 'Plataforma web y de escritorio para organizar torneos de fútbol amateur, con un diseño inspirado en los barrios de Colombia. Reúne torneos, equipos, jugadores, partidos, canchas y árbitros en un panel con permisos según el rol, y tiene un sitio público con calendario, tabla de posiciones, estadísticas, noticias y galería. Proyecto actualmente en construcción.',
+    imageUrl: '/icons/cancheros.webp',
+    tags: ['Next.js', 'React 19', 'JavaScript', 'Tailwind CSS', 'SQLite', 'Tauri'],
+    category: 'fullstack',
+    badge: '🚧 En Construcción',
+    codeUrl: 'https://github.com/nicolasgrajaleshoyos/soccer',
+  },
+  {
     id: 6,
     title: 'Inventrak: ERP para Pequeños Negocios',
     description: 'ERP que reúne en un solo lugar la operación de un negocio: ventas, créditos, devoluciones, inventario, materia prima, proveedores, gastos y recursos humanos. Cada movimiento se registra en su módulo y el panel de inicio muestra la utilidad del mes, lo que entró y salió, y los pendientes por revisar. También genera comprobantes de nómina, primas y liquidaciones, y copias de seguridad. Proyecto actualmente en construcción.',

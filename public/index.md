@@ -17,6 +17,7 @@ Desarrollador enfocado en construir experiencias digitales intuitivas, escalable
 3. **Sitio Web de Portafolio** (`React 19`, `TypeScript`, `Tailwind CSS`, `Vite`) — [GitHub](https://github.com/nicolasgrajaleshoyos/portafolio)
 4. **Sistema para Empresa de Arepas** (`Laravel`, `PHP`, `MySQL`) — [GitHub](https://github.com/nicolasgrajaleshoyos/arpas_el_buen_sabor)
 5. **Inventrak: ERP para Pequeños Negocios** (`Laravel`, `PHP`, `JavaScript`, `Tailwind CSS`, `SQLite`, `NativePHP`) — En construcción
+6. **Cancheros: Torneos de Fútbol de Barrio** (`Next.js`, `React 19`, `JavaScript`, `Tailwind CSS`, `SQLite`, `Tauri`) — En construcción — [GitHub](https://github.com/nicolasgrajaleshoyos/soccer)
 
 ## Contacto y Enlaces
 
