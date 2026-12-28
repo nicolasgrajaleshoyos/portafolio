@@ -16,6 +16,7 @@ Desarrollador enfocado en construir experiencias digitales intuitivas, escalable
 2. **DSS Comparador de Países Frontend** (`TypeScript`, `Tailwind CSS`, `JavaScript`, `Chart.js`) — [GitHub](https://github.com/nicolasgrajaleshoyos/DSS-Comparador-de-Pa-ses-Frontend)
 3. **Sitio Web de Portafolio** (`React 19`, `TypeScript`, `Tailwind CSS`, `Vite`) — [GitHub](https://github.com/nicolasgrajaleshoyos/portafolio)
 4. **Sistema para Empresa de Arepas** (`Laravel`, `PHP`, `MySQL`) — [GitHub](https://github.com/nicolasgrajaleshoyos/arpas_el_buen_sabor)
+5. **Inventrak: ERP para Pequeños Negocios** (`Laravel`, `PHP`, `JavaScript`, `Tailwind CSS`, `SQLite`, `NativePHP`) — En construcción
 
 ## Contacto y Enlaces
 

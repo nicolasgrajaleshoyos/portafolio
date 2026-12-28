@@ -6,6 +6,15 @@ import { FaLock } from 'react-icons/fa6';
 
 const projects: Project[] = [
   {
+    id: 6,
+    title: 'Inventrak: ERP para Pequeños Negocios',
+    description: 'ERP que reúne en un solo lugar la operación de un negocio: ventas, créditos, devoluciones, inventario, materia prima, proveedores, gastos y recursos humanos. Cada movimiento se registra en su módulo y el panel de inicio muestra la utilidad del mes, lo que entró y salió, y los pendientes por revisar. También genera comprobantes de nómina, primas y liquidaciones, y copias de seguridad. Proyecto actualmente en construcción.',
+    imageUrl: '/icons/inventrak.webp',
+    tags: ['Laravel', 'PHP', 'JavaScript', 'Tailwind CSS', 'SQLite', 'NativePHP'],
+    category: 'fullstack',
+    badge: '🚧 En Construcción',
+  },
+  {
     id: 5,
     title: 'Portal Web Institucional FONCALDAS',
     description: 'Administración, optimización y mejora continua del sitio web institucional del Fondo de Empleados FONCALDAS (Práctica Profesional, Manizales). Mejoras en rendimiento, accesibilidad, navegación y gestión de contenidos.',
@@ -83,7 +92,7 @@ const ProjectRow: React.FC<{ project: Project; index: number }> = ({ project, in
   const category = project.category ?? 'fullstack';
   const accent = ACCENTS[category];
   const reversed = index % 2 === 1;
-  const repoPath = project.codeUrl?.replace(/^https?:\/\//, '') ?? 'proyecto';
+  const repoPath = project.codeUrl?.replace(/^https?:\/\//, '') ?? 'Proyecto privado';
 
   return (
     <article className={`group grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14`}>
