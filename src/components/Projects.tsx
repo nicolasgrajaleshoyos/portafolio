@@ -13,7 +13,6 @@ const projects: Project[] = [
     tags: ['Next.js', 'React 19', 'JavaScript', 'Tailwind CSS', 'SQLite', 'Tauri'],
     category: 'fullstack',
     badge: '🚧 En Construcción',
-    codeUrl: 'https://github.com/nicolasgrajaleshoyos/soccer',
   },
   {
     id: 6,
